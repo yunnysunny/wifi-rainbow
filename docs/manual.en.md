@@ -8,15 +8,17 @@ The screenshots in this manual were taken in the built-in demo mode with a synth
 
 ## 1. Install and first run
 
-1. Download `WiFi-Rainbow_<version>_x64-setup.exe` from the [Releases](https://github.com/yunnysunny/wifi-rainbow/releases) page.
-2. Run it. The program installs for the current user only, into `%LOCALAPPDATA%\WiFi Rainbow\`, and does not ask for administrator rights. It adds a Start menu entry and a desktop shortcut.
-3. Start **WiFi Rainbow**. The first scan runs automatically and the window fills up after about two seconds.
+**Recommended:** [Install WiFi Rainbow from the Microsoft Store](https://apps.microsoft.com/detail/9NMSS3WTJRGR).
+
+**Standalone installer:** Download `WiFi-Rainbow_<version>_x64-setup.exe` from [GitHub Releases](https://github.com/yunnysunny/wifi-rainbow/releases) and run it. It installs for the current user only, into `%LOCALAPPDATA%\WiFi Rainbow\`, without administrator rights. It adds a Start menu entry and a desktop shortcut.
+
+Start **WiFi Rainbow** after installation. The first scan runs automatically and the window fills up after about two seconds.
 
 Requirements: Windows 10 or 11 (x64), a wireless adapter, and the Microsoft Edge WebView2 runtime (preinstalled on Windows 11; on Windows 10 [download it here](https://developer.microsoft.com/microsoft-edge/webview2/) if the program does not start).
 
-> **SmartScreen warning.** Current releases are **not code-signed**: the project has applied to the SignPath Foundation's free signing program for open-source software and is waiting for approval (see the [code signing policy](CODE_SIGNING_POLICY.md)). Until then Windows may show "Windows protected your PC" on first run. Click *More info* → *Run anyway*. Even after signing starts, a brand-new release can trigger the same prompt until it has built up reputation.
+> **SmartScreen:** The current standalone GitHub installer is unsigned and may show a warning. Installing from the Microsoft Store does not use this installer. See the [code signing policy](CODE_SIGNING_POLICY.md).
 
-To uninstall, use *Settings → Apps → Installed apps*, or run `uninstall.exe` from the install directory. Your settings (aliases, watch list, filters) live in the WebView2 profile and survive a reinstall.
+To uninstall either edition, use *Settings → Apps → Installed apps*. For the standalone edition, you can also run `uninstall.exe` from the install directory.
 
 ## 2. The window at a glance
 

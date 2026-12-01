@@ -1,5 +1,7 @@
 # Code Signing Policy
 
+This policy covers the standalone GitHub installer only. WiFi Rainbow is also available from the [Microsoft Store](https://apps.microsoft.com/detail/9NMSS3WTJRGR), which distributes the Store package separately.
+
 > **Status (2026-10-25): application pending.** WiFi Rainbow has applied to the SignPath Foundation's free code-signing program for open-source projects. Releases published before the application is approved (including v0.1.0) are **not signed**. This page will be updated when signing is active.
 
 Free code signing on Windows will be provided by [SignPath.io](https://about.signpath.io/), with a certificate issued by the [SignPath Foundation](https://signpath.org/).

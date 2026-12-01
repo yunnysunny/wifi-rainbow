@@ -8,15 +8,17 @@ WiFi 彩虹是一个 Windows 上的 Wi-Fi 分析工具。它扫描周围的接�
 
 ## 1. 安装与首次运行
 
-1. 从 [Releases](https://github.com/yunnysunny/wifi-rainbow/releases) 页面下载 `WiFi-Rainbow_<版本>_x64-setup.exe`。
-2. 运行它。程序只给当前用户安装，位置在 `%LOCALAPPDATA%\WiFi Rainbow\`，不要管理员权限；会建开始菜单项和桌面快捷方式。
-3. 启动 **WiFi Rainbow**。第一次扫描自动进行，两秒左右窗口就有内容了。
+**推荐：** [从 Microsoft Store 安装 WiFi 彩虹](https://apps.microsoft.com/detail/9NMSS3WTJRGR)。
+
+**独立安装包：** 从 [GitHub Releases](https://github.com/yunnysunny/wifi-rainbow/releases) 下载并运行 `WiFi-Rainbow_<版本>_x64-setup.exe`。它只为当前用户安装，位置在 `%LOCALAPPDATA%\WiFi Rainbow\`，不需要管理员权限，并创建开始菜单项和桌面快捷方式。
+
+安装后启动 **WiFi 彩虹**。它会自动进行第一次扫描，两秒左右窗口就有内容了。
 
 系统要求：Windows 10 / 11（x64）、一块无线网卡、Microsoft Edge WebView2 运行时（Windows 11 自带；Windows 10 上程序起不来的话到 [这里下载](https://developer.microsoft.com/microsoft-edge/webview2/)）。
 
-> **SmartScreen 提示。** 目前的发布版本**没有代码签名**：项目已向 SignPath Foundation 申请面向开源软件的免费签名，正在等待批准（见 [代码签名策略](CODE_SIGNING_POLICY.md)）。在此之前，首次运行可能会弹「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」即可。签名启用之后，刚发布、还没积累信誉的新版本也可能弹同样的提示。
+> **SmartScreen 提示：** 目前 GitHub 上的独立安装包未签名，首次运行可能出现提示。从 Microsoft Store 安装不使用这个安装包。详见[代码签名策略](CODE_SIGNING_POLICY.md)。
 
-卸载：「设置 → 应用 → 安装的应用」，或运行安装目录里的 `uninstall.exe`。你的设置（别名、关注列表、过滤条件）存在 WebView2 的用户数据里，重装后还在。
+两种版本都可以通过「设置 → 应用 → 安装的应用」卸载。如果装的是 GitHub 独立版，也可以运行安装目录里的 `uninstall.exe`。
 
 ## 2. 窗口概览
 
