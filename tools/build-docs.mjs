@@ -25,6 +25,7 @@ const out = path.resolve(root, outArg > 0 ? process.argv[outArg + 1] : 'site');
 
 const REPO = 'https://github.com/yunnysunny/wifi-rainbow';
 const RELEASES = `${REPO}/releases`;
+const STORE = 'https://apps.microsoft.com/detail/9NMSS3WTJRGR';
 
 // ---------------------------------------------------------------- 文案
 
@@ -36,7 +37,7 @@ const T = {
       kicker: 'Wi-Fi analyzer for Windows',
       title: 'See the Wi-Fi around you.',
       lead: 'WiFi Rainbow scans every access point your adapter can hear and answers, in one window: which networks are nearby, how strong each one is, how much they crowd each other, which channel would be quieter, and which encryption your own connection is really using.',
-      download: 'Download for Windows',
+      download: 'Get it from the Microsoft Store',
       manual: 'Read the manual',
       facts: ['Free & open source (MIT)', 'Windows 10 / 11 (64-bit)', 'Fully offline, collects nothing', 'Per-user install, no admin rights'],
     },
@@ -71,15 +72,17 @@ const T = {
     },
     install: {
       title: 'Install',
+      store: `Recommended: <a href="${STORE}" target="_blank" rel="noopener">Install from the Microsoft Store</a>.`,
+      standalone: 'Standalone GitHub installer',
       steps: [
         `Download <code>WiFi-Rainbow_&lt;version&gt;_x64-setup.exe</code> from <a href="${RELEASES}" target="_blank" rel="noopener">GitHub Releases</a>.`,
         'Double-click it. It installs for the current user only, adds a Start menu entry and a desktop shortcut, and needs no administrator rights.',
         'Start WiFi Rainbow. It begins scanning on its own and the window fills up after about two seconds.',
       ],
-      note: 'Current releases are not code-signed yet: the project has applied to the SignPath Foundation\'s free signing program for open-source software (see the <a href="{signing}">code signing policy</a>). Until then Windows shows a SmartScreen prompt on first run: choose <em>More info</em> → <em>Run anyway</em>.',
+      note: 'The standalone GitHub installer is unsigned and may trigger a SmartScreen warning. See the <a href="{signing}">code signing policy</a>.',
       req: 'Your PC needs a wireless adapter and the WebView2 runtime (preinstalled on Windows 11).',
     },
-    footer: 'WiFi Rainbow · MIT License · Code signing: application to the SignPath Foundation pending.',
+    footer: 'WiFi Rainbow · MIT License',
     manualTitle: 'WiFi Rainbow Manual',
     signingTitle: 'Code Signing Policy',
   },
@@ -90,7 +93,7 @@ const T = {
       kicker: 'Windows 上的 Wi-Fi 分析工具',
       title: '看清你身边的 Wi-Fi 环境。',
       lead: '打开 WiFi 彩虹，它会扫描周围所有能收到的 Wi-Fi 接入点，并在一个窗口里回答几个问题：附近有哪些网络、各自有多强、它们之间挤不挤、换到哪个信道会更清净、我自己连的这个网络到底在用什么加密方式。',
-      download: '下载 Windows 版',
+      download: '从 Microsoft Store 安装',
       manual: '阅读使用手册',
       facts: ['免费开源（MIT）', '支持 Windows 10 / 11（64 位）', '完全离线，不收集任何数据', '安装到当前用户目录，不需要管理员权限'],
     },
@@ -125,15 +128,17 @@ const T = {
     },
     install: {
       title: '安装',
+      store: `推荐：<a href="${STORE}" target="_blank" rel="noopener">从 Microsoft Store 安装</a>。`,
+      standalone: 'GitHub 独立安装包',
       steps: [
         `从 <a href="${RELEASES}" target="_blank" rel="noopener">GitHub Releases</a> 下载 <code>WiFi-Rainbow_&lt;版本&gt;_x64-setup.exe</code>。`,
         '双击运行。程序只安装给当前用户，会创建开始菜单项和桌面快捷方式，不需要管理员权限。',
         '启动 WiFi 彩虹。它会自动开始第一次扫描，大约两秒后窗口里就有内容了。',
       ],
-      note: '目前的发布版本还没有代码签名：项目已向 SignPath Foundation 申请面向开源软件的免费签名，正在等待批准（见 <a href="{signing}">代码签名策略</a>）。在此之前首次运行会弹 SmartScreen 提示，点「更多信息」→「仍要运行」即可。',
+      note: 'GitHub 上的独立安装包未签名，首次运行可能出现 SmartScreen 提示。详见<a href="{signing}">代码签名策略</a>。',
       req: '需要电脑有无线网卡，并已安装 WebView2 运行时（Windows 11 自带）。',
     },
-    footer: 'WiFi 彩虹 · MIT 许可证 · 代码签名：已向 SignPath Foundation 申请，等待批准。',
+    footer: 'WiFi 彩虹 · MIT 许可证',
     manualTitle: 'WiFi 彩虹使用手册',
     signingTitle: '代码签名策略',
   },
@@ -251,7 +256,7 @@ function nav(lang, rel, active) {
 ${item('home', p.home)}${item('manual', p.manual)}${item('signing', p.signing)}
 <a class="item" href="${REPO}" target="_blank" rel="noopener">${t.nav.github}</a>
 <span class="sp"></span>
-<a class="cta" href="${RELEASES}" target="_blank" rel="noopener">${t.nav.download}</a>
+<a class="cta" href="${STORE}" target="_blank" rel="noopener">${t.nav.download}</a>
 <a class="lang" href="${rel}${otherHref}">${t.nav.lang}</a>
 </div></header>`;
 }
@@ -299,7 +304,7 @@ function landing(lang, rel) {
     <h1>${t.hero.title}</h1>
     <p class="lead">${t.hero.lead}</p>
     <div class="btns">
-      <a class="btn primary" href="${RELEASES}" target="_blank" rel="noopener">${t.hero.download}</a>
+      <a class="btn primary" href="${STORE}" target="_blank" rel="noopener">${t.hero.download}</a>
       <a class="btn" href="${rel}${p.manual}">${t.hero.manual}</a>
     </div>
     <ul class="facts">${t.hero.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
@@ -325,6 +330,8 @@ function landing(lang, rel) {
 
 <section class="block" id="install">
   <h2>${t.install.title}</h2>
+  <p>${t.install.store}</p>
+  <h3>${t.install.standalone}</h3>
   <ol class="steps">${steps}</ol>
   <div class="callout">${t.install.note.replace('{signing}', rel + p.signing)} ${t.install.req}</div>
 </section>`;
